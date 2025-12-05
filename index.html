@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة خاصة - ريما</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Naskh Arabic', serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #0a0a1a, #1a1a3a, #0a0a1a);
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* النجوم الخلفية */
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+        }
+        
+        /* شاشة القفل */
+        .lock-screen {
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(15, 15, 35, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .lock-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(251, 191, 36, 0.4));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(251, 191, 36, 0.3);
+            animation: lockGlow 2s infinite alternate;
+        }
+        
+        @keyframes lockGlow {
+            0% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.3); }
+            100% { box-shadow: 0 0 40px rgba(251, 191, 36, 0.5); }
+        }
+        
+        .lock-icon i {
+            font-size: 40px;
+            color: #fbbf24;
+        }
+        
+        .title {
+            font-size: 32px;
+            color: #fde68a;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .code-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 22px;
+            text-align: center;
+            letter-spacing: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 10px;
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .code-input:focus {
+            outline: none;
+            border-color: #fbbf24;
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+        }
+        
+        .error-message {
+            color: #fb7185;
+            margin-bottom: 15px;
+            font-size: 14px;
+            min-height: 20px;
+        }
+        
+        .unlock-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, #f59e0b, #d97706);
+            border: none;
+            border-radius: 10px;
+            color: #1f2937;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+        
+        .unlock-btn:hover {
+            background: linear-gradient(to right, #d97706, #b45309);
+            transform: translateY(-2px);
+        }
+        
+        .footer-note {
+            color: #4b5563;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+        
+        /* شاشة الرسالة */
+        .message-screen {
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(15, 15, 35, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* التأثيرات الضوئية */
+        .glowing-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: 0;
+        }
+        
+        .orb-1 {
+            top: 25%;
+            left: 25%;
+            width: 250px;
+            height: 250px;
+            background: rgba(168, 85, 247, 0.2);
+        }
+        
+        .orb-2 {
+            bottom: 25%;
+            right: 25%;
+            width: 350px;
+            height: 350px;
+            background: rgba(251, 191, 36, 0.1);
+        }
+        
+        /* العنوان المتحرك */
+        .name-container {
+            margin-bottom: 40px;
+        }
+        
+        .name-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .name-label i {
+            color: #fbbf24;
+            font-size: 20px;
+        }
+        
+        .name-label span {
+            color: rgba(251, 191, 36, 0.6);
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+        
+        .name {
+            font-size: 70px;
+            font-weight: bold;
+            background: linear-gradient(to right, #fde68a, #fbbf24, #fde68a);
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: nameGradient 5s linear infinite;
+        }
+        
+        @keyframes nameGradient {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(251, 191, 36, 0.5), transparent);
+            margin: 20px auto;
+            max-width: 300px;
+            animation: dividerWidth 1.5s ease-out forwards;
+            animation-delay: 0.5s;
+        }
+        
+        @keyframes dividerWidth {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        /* نص الرسالة */
+        .message-content {
+            margin-top: 30px;
+        }
+        
+        .message-line {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: #d1d5db;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeInUp 1s forwards;
+        }
+        
+        .message-line:nth-child(1) { animation-delay: 0.2s; }
+        .message-line:nth-child(2) { animation-delay: 0.7s; }
+        .message-line:nth-child(3) { animation-delay: 1.2s; }
+        .message-line.highlight { color: #fef3c7; }
+        .message-line.quote { color: white; font-size: 28px; margin-top: 40px; }
+        .message-line.quote span { color: #fcd34d; }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* القلب والتوقيع */
+        .heart-container {
+            margin-top: 50px;
+            opacity: 0;
+            animation: fadeInScale 0.8s forwards;
+            animation-delay: 1.5s;
+        }
+        
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .heart {
+            color: #fb7185;
+            font-size: 40px;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .signature {
+            margin-top: 20px;
+        }
+        
+        .signature p {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .signature .stars {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: rgba(251, 191, 36, 0.4);
+        }
+        
+        .signature .stars i {
+            font-size: 12px;
+        }
+        
+        .signature .stars span {
+            font-size: 12px;
+        }
+        
+        /* الشاشة السفلية */
+        .bottom-fade {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: linear-gradient(to top, #0a0a1a, transparent);
+            z-index: 2;
+        }
+        
+        /* إخفاء العناصر */
+        .hidden {
+            display: none;
+        }
+        
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .name {
+                font-size: 50px;
+            }
+            
+            .message-line {
+                font-size: 20px;
+            }
+            
+            .message-line.quote {
+                font-size: 24px;
+            }
+            
+            .title {
+                font-size: 28px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .name {
+                font-size: 40px;
+            }
+            
+            .message-line {
+                font-size: 18px;
+            }
+            
+            .message-line.quote {
+                font-size: 22px;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .lock-screen, .message-screen {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الخلفية المتحركة للنجوم -->
+    <div class="stars-bg" id="starsBg"></div>
+    
+    <!-- التأثيرات الضوئية -->
+    <div class="glowing-orb orb-1"></div>
+    <div class="glowing-orb orb-2"></div>
+    
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <!-- شاشة القفل -->
+        <div id="lockScreen" class="lock-screen">
+            <div class="lock-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            
+            <h2 class="title">رسالة خاصة</h2>
+            <p class="subtitle">أدخلي الكود السري لفتح الرسالة</p>
+            
+            <div class="input-group">
+                <input 
+                    type="password" 
+                    id="codeInput" 
+                    class="code-input" 
+                    placeholder="الكود السري" 
+                    maxlength="4"
+                    autocomplete="off"
+                />
+                <div id="errorMessage" class="error-message"></div>
+            </div>
+            
+            <button id="unlockBtn" class="unlock-btn">
+                افتحي الرسالة <i class="fas fa-sparkles"></i>
+            </button>
+            
+            <p class="footer-note">— من شخص مجهول —</p>
+        </div>
+        
+        <!-- شاشة الرسالة (مخفي في البداية) -->
+        <div id="messageScreen" class="message-screen hidden">
+            <div class="name-container">
+                <div class="name-label">
+                    <i class="fas fa-sparkles"></i>
+                    <span>إليكِ يا</span>
+                    <i class="fas fa-sparkles"></i>
+                </div>
+                
+                <h1 class="name">ريما</h1>
+                <div id="divider" class="divider"></div>
+            </div>
+            
+            <div id="messageContent" class="message-content">
+                <p id="line1" class="message-line">في زحمة هالدنيا وناسها..</p>
+                <p id="line2" class="message-line">فيه شخص يتذكرك دايم</p>
+                <p id="line3" class="message-line">ويدعي لك بالخير من بعيد</p>
+                
+                <p id="line4" class="message-line quote">
+                    "ما أعرف وش السر فيك..<br>
+                    <span>بس وجودك يفرق ✨"</span>
+                </p>
+            </div>
+            
+            <div id="heartContainer" class="heart-container">
+                <div class="heart">
+                    <i class="fas fa-heart"></i>
+                </div>
+                
+                <div class="signature">
+                    <p>— من شخص يتمنى لك كل خير —</p>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <span>مجهول</span>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- الشاشة السفلية -->
+    <div class="bottom-fade"></div>
+    
+    <script>
+        // الكود السري (تم التغيير إلى 8888)
+        const SECRET_CODE = "8888";
+        
+        // الحالة الحالية للتطبيق
+        let isLocked = true;
+        let stars = [];
+        
+        // عناصر DOM
+        const lockScreen = document.getElementById('lockScreen');
+        const messageScreen = document.getElementById('messageScreen');
+        const codeInput = document.getElementById('codeInput');
+        const unlockBtn = document.getElementById('unlockBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const messageLines = [
+            document.getElementById('line1'),
+            document.getElementById('line2'),
+            document.getElementById('line3'),
+            document.getElementById('line4')
+        ];
+        const heartContainer = document.getElementById('heartContainer');
+        const divider = document.getElementById('divider');
+        const starsBg = document.getElementById('starsBg');
+        
+        // تهيئة النجوم في الخلفية
+        function initStars() {
+            starsBg.innerHTML = '';
+            const starsCount = 50;
+            
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const size = Math.random() * 3 + 1;
+                const delay = Math.random() * 3;
+                const duration = Math.random() * 2 + 2;
+                
+                star.style.left = `${left}%`;
+                star.style.top = `${top}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // تطبيق تأثير التلألؤ باستخدام animation
+                star.style.animation = `starTwinkle ${duration}s ease-in-out ${delay}s infinite alternate`;
+                
+                starsBg.appendChild(star);
+                stars.push(star);
+            }
+        }
+        
+        // إضافة تأثير التلألؤ للنجوم
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = `
+            @keyframes starTwinkle {
+                0%, 100% { opacity: 0.2; transform: scale(1); }
+                50% { opacity: 1; transform: scale(1.5); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+        
+        // فتح القفل
+        function unlockMessage() {
+            const enteredCode = codeInput.value.trim();
+            
+            if (enteredCode === SECRET_CODE) {
+                isLocked = false;
+                errorMessage.textContent = '';
+                codeInput.value = '';
+                
+                // إخفاء شاشة القفل وإظهار شاشة الرسالة
+                lockScreen.classList.add('hidden');
+                messageScreen.classList.remove('hidden');
+                
+                // بدء عرض الرسالة تدريجياً
+                setTimeout(() => {
+                    messageLines.forEach((line, index) => {
+                        setTimeout(() => {
+                            line.style.opacity = 1;
+                            line.style.transform = 'translateY(0)';
+                        }, index * 800);
+                    });
+                    
+                    // عرض القلب بعد 2.5 ثانية
+                    setTimeout(() => {
+                        heartContainer.style.opacity = 1;
+                        heartContainer.style.transform = 'scale(1)';
+                    }, 2500);
+                    
+                    // عرض الخط الفاصل
+                    setTimeout(() => {
+                        divider.style.width = '100%';
+                    }, 500);
+                    
+                }, 800);
+                
+            } else {
+                // إظهار خطأ
+                errorMessage.textContent = 'الكود غلط، حاولي مرة ثانية 💫';
+                codeInput.value = '';
+                codeInput.focus();
+                
+                // تأثير الاهتزاز على حقل الإدخال
+                codeInput.style.animation = 'none';
+                setTimeout(() => {
+                    codeInput.style.animation = 'shake 0.5s';
+                }, 10);
+            }
+        }
+        
+        // إضافة تأثير الاهتزاز عند الخطأ
+        const shakeStyle = document.createElement('style');
+        shakeStyle.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(5px); }
+                75% { transform: translateX(-5px); }
+            }
+        `;
+        document.head.appendChild(shakeStyle);
+        
+        // أحداث المستخدم
+        unlockBtn.addEventListener('click', unlockMessage);
+        
+        codeInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                unlockMessage();
+            }
+        });
+        
+        // التأكد من أن حقل الإدخال يقبل فقط أرقام
+        codeInput.addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/\D/g, '');
+            if (e.target.value.length > 4) {
+                e.target.value = e.target.value.slice(0, 4);
+            }
+        });
+        
+        // تهيئة التطبيق عند التحميل
+        window.addEventListener('DOMContentLoaded', () => {
+            initStars();
+            codeInput.focus();
+            
+            // إخفاء جميع أسطر الرسالة في البداية
+            messageLines.forEach(line => {
+                line.style.opacity = 0;
+                line.style.transform = 'translateY(20px)';
+            });
+            
+            // إخفاء القلب والتوقيع في البداية
+            heartContainer.style.opacity = 0;
+            heartContainer.style.transform = 'scale(0.5)';
+            
+            // إخفاء الخط الفاصل في البداية
+            divider.style.width = '0';
+        });
+    </script>
+</body>
+</html>
